@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f0e8">
+<meta name="description" content="一座关于女性主义的开放式知识展览：理解概念、流派、历史与现实争议。">
+<title>Feminism, Explained — 女性主义，重新理解</title>
+<style>
+:root{--paper:#f4f0e8;--paper2:#ebe5d9;--ink:#252923;--muted:#73766d;--line:#d8d1c4;--red:#9d5147;--red2:#c17a68;--sage:#788575;--sage2:#dce2d6;--gold:#b39460;--white:#fffdf8;--shadow:0 16px 50px #30291b12;--serif:Georgia,"Noto Serif SC","Songti SC",serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}::selection{background:#d9b9a9}
+.topbar{height:66px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#f4f0e8ed;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brandmark{width:28px;height:28px;border:1px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-family:var(--serif);font-size:18px}.brandname{font-family:var(--serif);font-size:15px;letter-spacing:.08em}.brandname small{display:block;font:9px var(--sans);color:var(--muted);letter-spacing:.19em}
+.nav{display:flex;gap:22px;align-items:center}.nav a{font-size:12px;color:var(--muted);text-decoration:none}.nav a:hover{color:var(--red)}.nav .nav-cta{border:1px solid var(--line);padding:7px 12px;border-radius:2px;color:var(--ink)}
+.menu-btn{display:none;background:none;border:0;font-size:22px}
+.hero{padding:90px clamp(22px,9vw,140px) 80px;display:grid;grid-template-columns:1.3fr .7fr;gap:5vw;align-items:center;min-height:560px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.eyebrow{font-size:10px;letter-spacing:.23em;text-transform:uppercase;color:var(--red);font-weight:650}.hero h1{font:clamp(48px,7.3vw,100px)/1.05 var(--serif);font-weight:400;letter-spacing:-.055em;margin:22px 0 24px;max-width:850px}.hero h1 em{color:var(--red);font-weight:400}.hero-copy{font-size:15px;color:#55594f;max-width:540px}.hero-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--white);padding:12px 19px;font-size:12px;letter-spacing:.04em;border-radius:2px;transition:.2s}.btn:hover{background:var(--red);border-color:var(--red);transform:translateY(-2px)}.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}.btn.secondary:hover{border-color:var(--red);color:var(--red);background:transparent}.btn.small{padding:8px 12px;font-size:11px}
+.hero-art{height:330px;position:relative;display:grid;place-items:center}.orbit{width:min(29vw,300px);aspect-ratio:1;border:1px solid #b8a99a;border-radius:50%;position:relative;display:grid;place-items:center}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #d2c6b7;border-radius:50%;inset:13%}.orbit:after{inset:27%}.orbit-center{font:italic 72px var(--serif);color:var(--red);z-index:1}.orbit-label{position:absolute;background:var(--paper);padding:3px 8px;font:10px var(--sans);letter-spacing:.13em;color:var(--muted)}.ol1{top:7%;left:16%}.ol2{right:-5%;top:48%}.ol3{bottom:8%;left:24%}.orbit-dot{position:absolute;width:9px;height:9px;background:var(--red);border-radius:50%;top:15%;right:18%}
+.hero-note{position:absolute;bottom:28px;right:clamp(22px,9vw,140px);font:italic 12px var(--serif);color:var(--muted)}
+.ticker{padding:13px clamp(22px,5vw,76px);background:var(--sage);color:#f6f3ec;display:flex;justify-content:space-between;gap:18px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap}
+.section{padding:82px clamp(22px,8vw,120px);border-bottom:1px solid var(--line)}.section-head{display:grid;grid-template-columns:150px 1fr;gap:30px;margin-bottom:42px}.section-no{font:italic 14px var(--serif);color:var(--red);padding-top:10px}.section h2{font:clamp(32px,4vw,54px)/1.15 var(--serif);font-weight:400;letter-spacing:-.03em;margin:0 0 13px}.section-intro{color:var(--muted);font-size:14px;max-width:680px;margin:0}
+.kicker{font-size:10px;letter-spacing:.18em;color:var(--red);text-transform:uppercase}.panel{background:var(--white);border:1px solid var(--line);padding:clamp(20px,3vw,34px);box-shadow:var(--shadow)}.soft-panel{background:var(--paper2);padding:22px;border:1px solid var(--line)}
+.quiz-layout{display:grid;grid-template-columns:.65fr 1.35fr;gap:24px}.quiz-aside{background:var(--sage2);padding:26px;display:flex;flex-direction:column;justify-content:space-between;min-height:300px}.quiz-aside h3{font:26px var(--serif);font-weight:400;margin:14px 0}.quiz-aside p{font-size:13px;color:#586052}.progress{height:3px;background:#c4ccbd;margin:20px 0}.progress span{height:100%;display:block;background:var(--red);width:0;transition:.3s}.question-count{font:italic 12px var(--serif);color:var(--muted)}
+.question-card{min-height:300px}.question-card h3{font:clamp(20px,2.4vw,29px)/1.45 var(--serif);font-weight:400;margin:13px 0 25px}.answers{display:grid;gap:10px}.answer-btn{text-align:left;padding:14px 16px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px;transition:.15s}.answer-btn:hover{border-color:var(--red);background:#f8f1eb}.answer-btn.selected{border-color:var(--red);background:#f1e4dc}.feedback{margin-top:20px;padding:16px;background:#f1eee7;border-left:2px solid var(--sage);font-size:13px}.feedback strong{display:block;margin-bottom:5px}.quiz-controls{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+.concept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.concept-card{border:1px solid var(--line);padding:25px;min-height:210px;background:#f7f4ed}.concept-card .num{font:italic 13px var(--serif);color:var(--red)}.concept-card h3{font:23px var(--serif);font-weight:400;margin:22px 0 10px}.concept-card p{font-size:12px;color:var(--muted);margin:0}.quote-block{margin-top:18px;background:var(--ink);color:#f5f0e7;padding:34px clamp(24px,5vw,60px);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}.quote-block blockquote{font:clamp(22px,3vw,34px)/1.45 var(--serif);margin:0;max-width:850px}.quote-block cite{font-size:11px;color:#c8c0b4;font-style:normal}
+.school-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.school{border:1px solid var(--line);padding:23px;background:var(--white)}.school h3{font:22px var(--serif);font-weight:400;margin:0 0 8px}.school p{font-size:12px;color:var(--muted);margin:0 0 12px}.tag{display:inline-block;padding:4px 8px;background:var(--sage2);color:#465044;font-size:10px;margin:3px 4px 0 0}
+.test-wrap{display:grid;grid-template-columns:1fr .9fr;gap:25px}.test-questions{display:grid;gap:13px}.test-item{padding:18px;border:1px solid var(--line);background:var(--white)}.test-item h4{font:17px var(--serif);font-weight:400;margin:0 0 12px}.choice-row{display:flex;flex-wrap:wrap;gap:8px}.choice{border:1px solid var(--line);background:transparent;padding:7px 10px;font-size:11px}.choice.active{background:var(--ink);color:white;border-color:var(--ink)}.result-box{background:var(--sage2);padding:25px;align-self:start;position:sticky;top:90px}.result-box h3{font:25px var(--serif);font-weight:400;margin:8px 0}.result-box p{font-size:12px;color:#5d6659}.radar{width:100%;max-width:330px;display:block;margin:12px auto}.radar polygon{fill:#9d51472b;stroke:var(--red);stroke-width:2}.radar line,.radar polygon.grid{fill:none;stroke:#aeb7a8;stroke-width:1}.radar text{font:10px var(--sans);fill:#566052}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.timeline:before{content:"";position:absolute;top:18px;left:4%;right:4%;height:1px;background:#bcb4a7}.time-card{position:relative;padding-top:44px}.time-card:before{content:"";position:absolute;top:12px;left:8px;width:12px;height:12px;border-radius:50%;background:var(--red);border:3px solid var(--paper)}.time-card .year{font:italic 17px var(--serif);color:var(--red)}.time-card h3{font:18px var(--serif);font-weight:400;margin:8px 0}.time-card p{font-size:11px;color:var(--muted)}.history-note{margin-top:25px;padding:17px 20px;border-left:2px solid var(--gold);background:#eee8dc;font-size:12px;color:#5e5b51}
+.faq-list{border-top:1px solid var(--line)}.faq{border-bottom:1px solid var(--line)}.faq-q{width:100%;display:flex;justify-content:space-between;gap:20px;text-align:left;padding:20px 0;background:none;border:0;font:20px var(--serif);color:var(--ink)}.faq-q span:last-child{color:var(--red);font:20px var(--sans)}.faq-a{display:none;max-width:850px;padding:0 35px 22px 0;color:var(--muted);font-size:13px}.faq.open .faq-a{display:block}
+.library-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.book{border:1px solid var(--line);background:var(--white);padding:20px;display:flex;flex-direction:column;min-height:250px}.book-type{font-size:9px;letter-spacing:.16em;color:var(--red);text-transform:uppercase}.book h3{font:22px var(--serif);font-weight:400;margin:17px 0 6px}.book .creator{font-size:11px;color:var(--muted)}.book p{font-size:12px;color:#62665d;flex:1}.book-controls{border-top:1px solid var(--line);padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}.book select{max-width:130px;border:1px solid var(--line);background:transparent;padding:6px;font-size:10px}.stars{display:flex;gap:2px}.star{border:0;background:none;padding:0 1px;color:#b7b0a2;font-size:17px}.star.on{color:var(--gold)}
+.notebook{display:grid;grid-template-columns:.8fr 1.2fr;gap:14px;margin-top:20px}.notebook textarea{width:100%;min-height:150px;background:var(--white);border:1px solid var(--line);padding:15px;resize:vertical;font-size:12px;color:var(--ink)}.notebook input{width:100%;padding:10px;border:1px solid var(--line);background:var(--white);font-size:12px}.notebook label{font-size:10px;color:var(--muted);display:block;margin-bottom:6px}.save-status{font-size:10px;color:var(--sage);margin-top:8px}
+.sources{font-size:11px;color:var(--muted);line-height:1.8}.sources a{color:var(--red);text-decoration:none}.sources a:hover{text-decoration:underline}
+.footer{background:var(--ink);color:#eee9df;padding:45px clamp(22px,8vw,120px);display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.footer h2{font:25px var(--serif);font-weight:400;margin:0 0 8px}.footer p{font-size:11px;color:#bcb8ae;margin:0}.footer-right{font-size:10px;color:#bcb8ae;max-width:300px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:white;padding:11px 16px;font-size:12px;opacity:0;transform:translateY(8px);transition:.25s;z-index:50;pointer-events:none}.toast.show{opacity:1;transform:none}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:65px}.hero-art{height:220px}.orbit{width:210px}.hero-note{display:none}.section-head{grid-template-columns:1fr;gap:8px}.quiz-layout,.test-wrap{grid-template-columns:1fr}.result-box{position:static}.concept-grid{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(2,1fr)}.timeline:before{display:none}.time-card{padding:18px 12px 12px 25px;border-left:1px solid var(--line)}.time-card:before{top:23px;left:-7px}.library-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.topbar{height:58px}.nav{display:none;position:absolute;top:58px;left:0;right:0;background:var(--paper);padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav.open{display:flex}.menu-btn{display:block}.hero{min-height:auto;padding:60px 22px 55px}.hero h1{font-size:54px}.hero-art{height:185px}.orbit{width:175px}.orbit-center{font-size:55px}.ticker{font-size:9px}.section{padding:60px 22px}.concept-grid,.school-grid,.library-grid{grid-template-columns:1fr}.quote-block{grid-template-columns:1fr}.timeline{grid-template-columns:1fr}.notebook{grid-template-columns:1fr}.quiz-aside{min-height:220px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="#top"><span class="brandmark">F</span><span class="brandname">FEMINISM, EXPLAINED<small>AN OPEN KNOWLEDGE EXHIBITION</small></span></a>
+<button class="menu-btn" id="menuBtn" aria-label="打开导航">☰</button>
+<nav class="nav" id="nav"><a href="#start">破冰测试</a><a href="#ideas">核心概念</a><a href="#schools">流派图谱</a><a href="#history">权利博物馆</a><a href="#questions">争议问答</a><a href="#library">继续阅读</a><a class="nav-cta" href="#notebook">我的笔记 ↗</a></nav>
+</header>
+<main id="top">
+<section class="hero">
+<div><div class="eyebrow">A field guide to a living idea · No. 001</div><h1>女性主义，<br><em>重新理解。</em></h1><p class="hero-copy">它不只是一个标签，也不是一套标准答案。它是一场持续的思想与社会运动，试图理解性别如何塑造我们的生活，以及我们如何改变不平等的结构。</p><div class="hero-actions"><a class="btn" href="#start">从这里开始 →</a><a class="btn secondary" href="#ideas">先理解基本概念</a></div></div>
+<div class="hero-art"><div class="orbit"><span class="orbit-center">♀</span><span class="orbit-label ol1">HISTORY</span><span class="orbit-label ol2">STRUCTURE</span><span class="orbit-label ol3">FREEDOM</span><i class="orbit-dot"></i></div></div>
+<div class="hero-note">“理解”是讨论的起点，而不是终点。</div>
+</section>
+<div class="ticker"><span>Knowledge over labels</span><span>History · Theory · Everyday life</span><span>开放、审慎、持续讨论</span></div>
+<section class="section" id="start">
+<div class="section-head"><div class="section-no">01 / FIRST LOOK</div><div><div class="kicker">A small thought experiment</div><h2>先辨认观点，<br>再判断立场。</h2><p class="section-intro">这些情境不是资格考试。选择一个最接近你判断的答案，看看背后的逻辑。重点不是给人贴标签，而是识别论证中隐藏的假设。</p></div></div>
+<div class="quiz-layout"><aside class="quiz-aside"><div><div class="kicker">THE QUICK CHECK</div><h3>这是真正的平等诉求，还是披着平等外衣的刻板印象？</h3><p>共 8 道情境题。每题作答后会显示解析，你也可以跳过或重新开始。</p></div><div><div class="progress"><span id="quizProgress"></span></div><div class="question-count" id="quizCount">01 / 08 · READY</div></div></aside>
+<div class="panel question-card" id="quickQuiz"><div class="kicker">QUESTION 01</div><h3 id="qText">加载中…</h3><div class="answers" id="qAnswers"></div><div class="feedback" id="qFeedback" hidden></div><div class="quiz-controls"><button class="btn secondary small" id="qPrev">← 上一题</button><button class="btn small" id="qNext">下一题 →</button></div></div></div>
+</section>
+<section class="section" id="ideas">
+<div class="section-head"><div class="section-no">02 / THE BASICS</div><div><div class="kicker">A framework, not a slogan</div><h2>女性主义在讨论什么？</h2><p class="section-intro">先从几个基本命题出发。它们是理解许多女性主义论述的入口，但不同理论对原因、优先议题和实现路径仍有争论。</p></div></div>
+<div class="concept-grid">
+<article class="concept-card"><span class="num">01 — DEFINITION</span><h3>反对性别压迫</h3><p>女性主义关注并反对基于性别的歧视、剥削与压迫，既研究个人经验，也分析制度、文化和权力关系。</p></article>
+<article class="concept-card"><span class="num">02 — STRUCTURE</span><h3>问题不等于某个性别</h3><p>批判对象是性别不平等的制度、规范与权力结构，而不是把所有男性视为同质的敌对群体。</p></article>
+<article class="concept-card"><span class="num">03 — EVERYONE</span><h3>性别规范也限制男性</h3><p>“必须强硬”“不能表达脆弱”等规范同样会伤害男性。理解这种影响，不意味着抹平不同群体承受的不平等。</p></article>
+<article class="concept-card"><span class="num">04 — AGENCY</span><h3>选择需要真实条件</h3><p>尊重个人选择，也要追问选择是否受到经济压力、照护责任、歧视或制度缺位的限制。</p></article>
+<article class="concept-card"><span class="num">05 — JUSTICE</span><h3>不止于法律上的平等</h3><p>相同规则不一定带来相同结果。资源、历史处境和现实障碍也会影响人们能否真正行使权利。</p></article>
+<article class="concept-card"><span class="num">06 — CRITIQUE</span><h3>理论也可以被批判</h3><p>女性主义不是封闭教条。不同流派彼此质疑、修正，也会受到来自其他社会理论与实践者的批评。</p></article>
+</div>
+<div class="quote-block"><blockquote>“Feminism is a movement to end sexism, sexist exploitation, and oppression.”</blockquote><cite>bell hooks · <i>Feminism Is for Everybody</i> (2000)<br>原文短引；中文为意译</cite></div>
+<p class="sources" style="margin-top:14px">延伸阅读：bell hooks, <i>Feminism Is for Everybody: Passionate Politics</i> (South End Press, 2000)。上方为原文短引，常见中译可概括为“女性主义是一场旨在终结性别歧视、性别剥削和性别压迫的运动”。不同版本译文可能不同。</p>
+</section>
+<section class="section" id="schools">
+<div class="section-head"><div class="section-no">03 / THEORIES</div><div><div class="kicker">Many lenses, ongoing debates</div><h2>流派图谱：不同路径，<br>不同问题意识。</h2><p class="section-intro">以下是简化的入门地图，不是完整分类。流派内部有分歧，理论也会交叉借鉴。交叉性尤其是一种分析权力如何共同作用的框架，不只是与其他流派并列的单一学派。</p></div></div>
+<div class="school-grid">
+<article class="school"><h3>自由主义女性主义</h3><p>重点关注法律权利、教育、就业机会与制度改革，强调个人作为平等公民的权利。</p><span class="tag">法律平等</span><span class="tag">机会与权利</span><span class="tag">制度改革</span></article>
+<article class="school"><h3>激进女性主义</h3><p>将父权制视为需要深入分析的权力结构，关注性、身体、家庭与暴力等领域中的权力关系。内部观点并不统一。</p><span class="tag">父权制</span><span class="tag">身体政治</span><span class="tag">权力结构</span></article>
+<article class="school"><h3>马克思主义 / 社会主义女性主义</h3><p>分析资本主义、阶级关系与性别压迫如何交织，特别关注无偿照护劳动、家务劳动和经济依赖。</p><span class="tag">劳动</span><span class="tag">阶级</span><span class="tag">照护经济</span></article>
+<article class="school"><h3>交叉性分析</h3><p>研究性别如何与种族、阶级、残障、性取向、移民身份等共同塑造经验与制度性不平等。</p><span class="tag">多重权力关系</span><span class="tag">差异经验</span><span class="tag">制度分析</span></article>
+</div>
+<div style="margin:45px 0 18px;display:flex;justify-content:space-between;gap:20px;align-items:end;flex-wrap:wrap"><div><div class="kicker">REFLECTION TOOL · NOT A DIAGNOSIS</div><h3 style="font:26px var(--serif);font-weight:400;margin:8px 0">我的议题倾向</h3><p class="section-intro">回答 8 个情境题，看看你目前更常从哪些角度思考。结果不是身份认证，也不代表你只能认同某一个流派。</p></div><button class="btn secondary small" id="resetTend">重置测试</button></div>
+<div class="test-wrap"><div class="test-questions" id="tendQuestions"></div><aside class="result-box"><div class="kicker">YOUR CURRENT LENSES</div><h3 id="resultTitle">你的思考地图</h3><p id="resultText">完成左侧情境题后，这里会呈现你的议题倾向。不同维度可以同时较高。</p><svg class="radar" id="radar" viewBox="0 0 320 280" role="img" aria-label="理论议题倾向雷达图"><g id="radarGrid"></g><polygon id="radarShape" points="160,140 160,140 160,140 160,140" /></svg><div id="resultDetails" class="sources">这不是科学心理测验，只是一种自我反思工具。</div></aside></div>
+</section>
+<section class="section" id="history">
+<div class="section-head"><div class="section-no">04 / THE ARCHIVE</div><div><div class="kicker">Rights are made, not given</div><h2>权利博物馆：<br>日常物品背后的历史。</h2><p class="section-intro">权利并非在所有国家、所有年代同时实现。把具体地点和法律背景放回历史，才能避免把复杂进程讲成单一故事。</p></div></div>
+<div class="timeline">
+<article class="time-card"><div class="year">1893</div><h3>选票</h3><p>新西兰成为第一个通过全国性法律赋予女性投票权的自治国家之一。毛利女性也在这一历史进程中拥有投票权。</p></article>
+<article class="time-card"><div class="year">1900s–</div><h3>大学与教育</h3><p>女性进入高等教育经历了漫长且因国家、学校而异的过程。入学资格、学位授予和职业准入并非同一件事。</p></article>
+<article class="time-card"><div class="year">20th c.</div><h3>财产与金融</h3><p>已婚女性的财产权与经济独立在不同司法辖区经历改革。不能将某个国家的历史规则套用于所有地区。</p></article>
+<article class="time-card"><div class="year">2018</div><h3>方向盘</h3><p>沙特阿拉伯政府于 2018 年 6 月 24 日解除女性驾驶禁令，女性开始合法驾驶。</p></article>
+<article class="time-card"><div class="year">ONGOING</div><h3>口袋与空间</h3><p>女性服装口袋大小与设计长期受到讨论。口袋史涉及服装产业、审美、实用性和性别化消费，避免简单归因于单一阴谋。</p></article>
+</div>
+<div class="history-note"><strong>如何读历史：</strong>“女性曾经没有某项权利”不是足够准确的历史描述。更好的问题是：在哪个国家？哪个法律时期？哪些女性受到限制？限制来自法律、习俗、财产制度还是实际执行？</div>
+<div class="sources" style="margin-top:18px">
+<strong>可查证的起点：</strong><br>
+· New Zealand History — Women's suffrage: <a href="https://nzhistory.govt.nz/politics/womens-suffrage" target="_blank" rel="noopener">nzhistory.govt.nz/politics/womens-suffrage</a><br>
+· U.S. Congressional Research Service — Saudi Arabia: Background and U.S. Relations（有关 2018 年女性驾驶禁令解除的背景）：<a href="https://crsreports.congress.gov/" target="_blank" rel="noopener">CRS Reports</a><br>
+· OECD — Social Institutions and Gender Index: <a href="https://www.oecd.org/en/topics/sub-issues/social-institutions-and-gender-index.html" target="_blank" rel="noopener">OECD SIGI</a><br>
+· 口袋历史可从 Victoria and Albert Museum 的服装史资料继续查阅：<a href="https://www.vam.ac.uk/" target="_blank" rel="noopener">V&amp;A</a>。具体论断需逐项核实。
+</div>
+</section>
+<section class="section" id="questions">
+<div class="section-head"><div class="section-no">05 / DISCUSSION</div><div><div class="kicker">Questions worth discussing</div><h2>争议不意味着<br>讨论必须停止。</h2><p class="section-intro">这些问题往往涉及不同制度目标与价值取舍。女性主义者之间也可能有不同答案，重要的是把事实、价值判断和政策后果分开。</p></div></div>
+<div class="faq-list">
+<div class="faq"><button class="faq-q"><span>男性义务兵役，而女性不服役，这是否不平等？</span><span>＋</span></button><div class="faq-a">要区分法律义务、实际征召、军事岗位准入和社会责任。不同国家的制度差异很大：有的实行男性义务役，有的实行男女皆可或男女皆须登记，也有国家没有普遍义务兵役。可以讨论义务是否应按性别分配、军事制度如何改革，以及照护和其他公共责任是否也被公平分担。不能只凭“谁承担了哪种义务”就推导出完整结论。</div></div>
+<div class="faq"><button class="faq-q"><span>延长产假会不会让雇主更不愿意雇用女性？</span><span>＋</span></button><div class="faq-a">如果育儿成本主要由雇主单独承担，雇主可能产生差别对待的经济动机。但这不是延长产假的必然结果。政策设计可以通过社会保险、公共财政、父母双方可使用的育儿假和反歧视执法分担成本。应比较具体国家的制度、工资替代率、假期长度和就业数据，而不是把照护责任视为女性个人的问题。</div></div>
+<div class="faq"><button class="faq-q"><span>妇女节、女性专属车厢或女性奖学金，是不是反向歧视？</span><span>＋</span></button><div class="faq-a">形式平等强调规则相同，实质平等则会考虑现实障碍是否让某些群体无法平等参与。专项措施可能是纠正长期排斥的工具，也可能在设计不当时产生新的问题。评估时应问：措施针对什么具体障碍？证据是什么？范围和期限是否合理？有没有更有效且副作用更小的替代方案？不同女性主义理论对此也可能持不同立场。</div></div>
+<div class="faq"><button class="faq-q"><span>女性主义是否意味着所有女性都必须选择事业，而不能做家庭主妇？</span><span>＋</span></button><div class="faq-a">不应把某一种生活方式设为女性解放的唯一模板。关键在于选择是否真实、自主，是否有经济保障、社会尊重和退出选择的可能。与此同时，也可以讨论无偿照护劳动为何常被低估、家庭内部劳动如何分配，以及社会是否提供可负担的托育和公共支持。</div></div>
+<div class="faq"><button class="faq-q"><span>如果男女已经在法律上平等，为什么还需要女性主义？</span><span>＋</span></button><div class="faq-a">法律平等是重要基础，但不自动消除执行差距、职场歧视、暴力风险、照护负担和文化规范。另一方面，具体问题需要证据支持，不能假设每个领域都存在同一种差距。女性主义可以作为持续检视制度与经验的分析工具，也应接受事实检验和内部批评。</div></div>
+</div>
+</section>
+<section class="section" id="library">
+<div class="section-head"><div class="section-no">06 / THE READING ROOM</div><div><div class="kicker">Read · Watch · Reflect</div><h2>把好奇心带出展厅。</h2><p class="section-intro">一份循序渐进的入门书影音清单。你可以标记阅读状态、评分，并在下方留下自己的想法。记录只保存在当前浏览器。</p></div></div>
+<div class="library-grid" id="libraryGrid"></div>
+<div class="notebook" id="notebook"><div class="soft-panel"><div class="kicker">YOUR PERSONAL ARCHIVE</div><h3 style="font:24px var(--serif);font-weight:400;margin:10px 0">私人阅读笔记</h3><p style="font-size:12px;color:var(--muted)">笔记会自动保存在此设备的浏览器中。清除浏览器数据可能导致记录丢失，请定期导出备份。</p><button class="btn small" id="exportBtn">导出 JSON 备份 ↓</button> <button class="btn secondary small" id="importBtn">导入备份 ↑</button><input type="file" id="importFile" accept="application/json" hidden><div class="save-status" id="saveStatus">本地保存已启用</div></div><div class="panel"><label for="noteTitle">笔记标题</label><input id="noteTitle" placeholder="例如：读完《女性主义适合所有人》"><label for="noteText" style="margin-top:13px">你的想法、问题或摘录（请勿复制整本受版权保护的作品）</label><textarea id="noteText" placeholder="我想进一步理解的是……"></textarea><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px"><span class="save-status" id="noteStatus">自动保存</span><button class="btn small" id="clearNote">清空笔记</button></div></div></div>
+</section>
+<section class="section" style="padding-top:45px;padding-bottom:45px">
+<div class="kicker">A NOTE ON THIS PROJECT</div><p style="font:20px/1.6 var(--serif);max-width:850px;margin:15px 0">女性主义不是一个用来结束讨论的标签，而是一套值得被理解、研究、讨论，也值得被批判的思想与实践。</p><div class="sources">本网站为教育性入门材料，不构成完整学术综述。概念解释经过简化；历史事件和政策应结合原始法律、学术研究及当地语境进一步核实。书籍与影视作品的版权归原权利人所有。</div>
+</section>
+</main>
+<footer class="footer"><div><h2>Feminism, Explained.</h2><p>理解结构，也理解彼此。</p></div><div class="footer-right">An independent, offline-first learning project.<br>你的测试结果、评分与笔记只保存在本地浏览器。<br>© 2026 · Open inquiry, critical thinking.</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const storeKey="feminism-explained-v1";
+let state={quizAnswers:{},tendAnswers:{},ratings:{},statuses:{},noteTitle:"",noteText:""};
+try{const saved=JSON.parse(localStorage.getItem(storeKey)||"{}");state=Object.assign(state,saved)}catch(e){}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(state));$("#saveStatus").textContent="已保存到此设备 · "+new Date().toLocaleTimeString()}catch(e){$("#saveStatus").textContent="浏览器存储不可用，请导出备份"}}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+$("#menuBtn").addEventListener("click",()=>$("#nav").classList.toggle("open"));
+$("#nav").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>$("#nav").classList.remove("open")));
+const questions=[
+{q:"“只要女性愿意买名牌、喝奶茶、经济独立，就是女性主义。”",a:["这就是女性主义的核心","消费自由可以是个人选择，但消费本身不等于性别平等","女性主义反对女性消费"],correct:1,why:"消费自主可以是个人自由的一部分，但把消费能力直接等同于女性解放，会把结构性议题缩减为购买力。还需要讨论收入、劳动条件、照护分工和选择空间。"},
+{q:"“男女平等当然好，但重活累活必须男生做，约会也应该男生买单。”",a:["这是一种传统性别分工，与平等原则存在张力","只要出于礼貌就没有问题","这是所有女性主义者都反对的行为"],correct:0,why:"个人可以自愿分工或请客，但把责任固定分配给某一性别，就延续了性别角色规范。判断重点在于是否自愿、是否互惠，以及是否把个人偏好变成普遍义务。"},
+{q:"“男儿有泪不轻弹，男生在家带孩子没出息。”",a:["这是自然规律","这是对男性气质和照护角色的刻板期待","这与性别平等完全无关"],correct:1,why:"这种说法限制男性表达情绪，也贬低照护劳动。女性主义分析性别规范如何约束不同性别，但也要注意不同群体受到的结构性影响并不完全相同。"},
+{q:"“她穿得那么暴露、晚上还独自出门，遇到骚扰也不能怪别人。”",a:["这是合理的安全提醒","这是把责任从行为者转移给受害者","只要提醒女性就不算歧视"],correct:1,why:"预防风险的建议不能替代对骚扰行为的责任追究。穿着、出行时间或地点都不能成为骚扰的正当理由。讨论安全措施时，应同时追问如何减少施害行为与改善公共环境。"},
+{q:"“女性更适合照顾孩子，所以公司不应该把重要项目交给年轻女性。”",a:["这是基于群体刻板印象的差别对待","这是尊重生理差异","只要公司效率提高就合理"],correct:0,why:"用对群体的概括代替对个人能力和意愿的判断，会形成就业歧视。照护制度应让不同性别都能承担家庭责任，而不是预先排除女性机会。"},
+{q:"“我支持女性自由选择做全职家长，不应该嘲笑她。”",a:["这必然反女性主义","尊重个人选择，同时也可以讨论选择背后的经济与制度条件","所有女性都应该成为全职家长"],correct:1,why:"尊重家庭照护选择与关注无偿劳动的社会价值可以同时成立。关键是选择是否自主、是否有经济保障，以及是否拥有改变安排的现实可能。"},
+{q:"“只要法律写着男女平等，现实中的性别问题就已经解决。”",a:["法律平等很重要，但不必然消除执行差距和社会障碍","法律毫无意义","现实经验不需要证据"],correct:0,why:"法律权利是重要基础，但制度执行、职场文化、照护分工和暴力防治仍可能存在差距。具体判断应结合数据和情境，而不是只看法律文本。"},
+{q:"“所有女性都有相同经历，所以一种政策就能代表所有女性。”",a:["正确，性别是唯一重要因素","忽视了阶级、种族、残障、性取向等因素的交织影响","政策不需要考虑群体差异"],correct:1,why:"交叉性分析提醒我们，性别并不是唯一影响生活机会的因素。不同社会位置会带来不同经验，因此政策需要关注群体内部差异。"}
+];
+let qi=0;
+function renderQ(){const q=questions[qi],ans=state.quizAnswers[qi];$("#qText").textContent=q.q;$("#qAnswers").innerHTML="";$("#qFeedback").hidden=true;$("#qFeedback").innerHTML="";$("#quizCount").textContent=String(qi+1).padStart(2,"0")+" / 08 · "+(ans===undefined?"IN PROGRESS":"ANSWERED");$("#quizProgress").style.width=(Object.keys(state.quizAnswers).length/questions.length*100)+"%";$(".question-card .kicker").textContent="QUESTION "+String(qi+1).padStart(2,"0");q.a.forEach((a,i)=>{const b=document.createElement("button");b.className="answer-btn"+(ans===i?" selected":"");b.textContent=String.fromCharCode(65+i)+". "+a;b.addEventListener("click",()=>{state.quizAnswers[qi]=i;save();renderQ();const f=$("#qFeedback");f.hidden=false;f.innerHTML="<strong>"+(i===q.correct?"✓ 这个判断抓住了重点":"↗ 再看一层")+"</strong>"+q.why});$("#qAnswers").appendChild(b)});if(ans!==undefined){const f=$("#qFeedback");f.hidden=false;f.innerHTML="<strong>"+(ans===q.correct?"✓ 这个判断抓住了重点":"↗ 再看一层")+"</strong>"+q.why}$("#qPrev").disabled=qi===0;$("#qNext").textContent=qi===questions.length-1?"重新开始 ↺":"下一题 →"}
+$("#qPrev").addEventListener("click",()=>{qi=Math.max(0,qi-1);renderQ()});$("#qNext").addEventListener("click",()=>{if(qi===questions.length-1){qi=0;state.quizAnswers={};save()}else qi++;renderQ()});renderQ();
+const dims=["法律与机会","权力与身体","劳动与经济","交叉性视角"];
+const prompts=[
+{q:"你认为改善性别不平等，最优先的切入点是？",opts:[["完善法律、教育与就业机会",0],["改变深层权力关系与性别规范",1],["重新分配劳动、收入与照护资源",2],["识别不同群体遭遇的复合障碍",3]]},
+{q:"讨论职场性别差距时，你最想先了解？",opts:[["招聘、晋升与薪酬规则",0],["组织文化和权力如何塑造机会",1],["无偿照护劳动与经济结构",2],["不同阶级、族裔和身份群体的数据",3]]},
+{q:"谈到家庭劳动，你最关注？",opts:[["双方是否拥有平等的法律权利",0],["家庭内部权力与传统角色期待",1],["无偿劳动为何缺乏经济价值",2],["谁承担最多照护、谁最缺乏支持",3]]},
+{q:"面对一项针对女性的公共政策，你会先问？",opts:[["它是否消除法律上的差别待遇",0],["它是否改变了权力关系",1],["它如何影响资源与劳动分配",2],["哪些女性受益或被遗漏",3]]},
+{q:"你更愿意研究哪类议题？",opts:[["投票权、教育权与反歧视法",0],["身体自主、暴力与社会规范",1],["工资、照护经济与阶级关系",2],["移民女性、残障女性等多重处境",3]]},
+{q:"如果一项改革只让少数优势女性受益，你会？",opts:[["继续推动普遍法律权利，再扩大覆盖",0],["追问制度权力是否真正变化",1],["分析资源如何分配及其阶级后果",2],["优先检查被遗漏群体的处境",3]]},
+{q:"你认为平等最需要避免哪种误区？",opts:[["法律平等停留在纸面",0],["忽略看不见的权力关系",1],["忽视经济结构和无偿劳动",2],["把女性当成经历完全相同的群体",3]]},
+{q:"你更倾向用什么方式推动改变？",opts:[["法律改革与公共政策",0],["社会运动与文化批判",1],["劳动组织、福利和经济制度改革",2],["跨群体联盟与具体政策评估",3]]}
+];
+function renderTend(){const root=$("#tendQuestions");root.innerHTML="";prompts.forEach((p,i)=>{const d=document.createElement("div");d.className="test-item";const h=document.createElement("h4");h.textContent=String(i+1).padStart(2,"0")+". "+p.q;d.appendChild(h);const row=document.createElement("div");row.className="choice-row";p.opts.forEach((o,j)=>{const b=document.createElement("button");b.className="choice"+(state.tendAnswers[i]===j?" active":"");b.textContent=o[0];b.addEventListener("click",()=>{state.tendAnswers[i]=j;save();renderTend()});row.appendChild(b)});d.appendChild(row);root.appendChild(d)});drawRadar()}
+function drawRadar(){const g=$("#radarGrid");g.innerHTML="";const cx=160,cy=140,r=94;for(let k=1;k<=4;k++){const rr=r*k/4,pts=[];for(let i=0;i<4;i++){const a=-Math.PI/2+i*Math.PI/2;pts.push((cx+rr*Math.cos(a))+","+(cy+rr*Math.sin(a)))}const poly=document.createElementNS("http://www.w3.org/2000/svg","polygon");poly.setAttribute("points",pts.join(" "));poly.setAttribute("class","grid");g.appendChild(poly)}for(let i=0;i<4;i++){const a=-Math.PI/2+i*Math.PI/2;const line=document.createElementNS("http://www.w3.org/2000/svg","line");line.setAttribute("x1",cx);line.setAttribute("y1",cy);line.setAttribute("x2",cx+r*Math.cos(a));line.setAttribute("y2",cy+r*Math.sin(a));g.appendChild(line);const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x",cx+(r+20)*Math.cos(a));t.setAttribute("y",cy+(r+20)*Math.sin(a)+4);t.setAttribute("text-anchor","middle");t.textContent=["法律","权力","经济","交叉"][i];g.appendChild(t)}const counts=[0,0,0,0];Object.values(state.tendAnswers).forEach(v=>{if(prompts[0].opts[v])counts[v]++});const complete=Object.keys(state.tendAnswers).length===prompts.length;const vals=counts.map(n=>complete?Math.max(1,n):n);const pts=vals.map((v,i)=>{const a=-Math.PI/2+i*Math.PI/2,rr=complete?Math.max(13,v/8*r*4):Math.max(5,v/8*r*4);return (cx+rr*Math.cos(a))+","+(cy+rr*Math.sin(a))});$("#radarShape").setAttribute("points",pts.join(" "));if(complete){$("#resultTitle").textContent="你的议题倾向已生成";$("#resultText").textContent="这张图展示你在不同问题上的关注点，不代表固定身份。你可以同时认同多种分析路径。";$("#resultDetails").innerHTML=dims.map((d,i)=>d+"："+counts[i]+" / 8").join("<br>")}else{$("#resultTitle").textContent="你的思考地图";$("#resultText").textContent="已完成 "+Object.keys(state.tendAnswers).length+" / 8 题。完成后会显示四个议题维度的分布。";$("#resultDetails").textContent="这不是科学心理测验，只是一种自我反思工具。"}}
+$("#resetTend").addEventListener("click",()=>{state.tendAnswers={};save();renderTend()});renderTend();
+const items=[
+{title:"女性主义适合所有人",creator:"bell hooks · 2000",type:"入门读物",desc:"以清晰易懂的方式介绍女性主义的基本目标、教育、劳动与社会变革。"},
+{title:"看不见的女性",creator:"Caroline Criado Perez · 2019",type:"日常现象",desc:"从数据缺口出发，讨论设计、医疗、交通与公共政策如何忽视女性经验。"},
+{title:"第二性（精选导读）",creator:"Simone de Beauvoir · 1949",type:"理论经典",desc:"理解现代女性主义思想的重要文本。建议结合导读与历史语境阅读。"},
+{title:"82年生的金智英",creator:"赵南柱 · 2016",type:"小说",desc:"通过一个普通女性的人生经历，呈现日常性别规范与结构性压力。"},
+{title:"Hidden Figures",creator:"电影 · 2016",type:"电影",desc:"讲述非裔美国女性数学家在 NASA 工作的故事，涉及种族、性别与职业机会。"},
+{title:"Suffragette",creator:"电影 · 2015",type:"历史电影",desc:"以英国妇女参政运动为背景。可结合史料，辨析电影叙事与历史事实。"}
+];
+function renderLibrary(){const root=$("#libraryGrid");root.innerHTML="";items.forEach((it,i)=>{const card=document.createElement("article");card.className="book";const type=document.createElement("div");type.className="book-type";type.textContent=it.type;const h=document.createElement("h3");h.textContent=it.title;const c=document.createElement("div");c.className="creator";c.textContent=it.creator;const p=document.createElement("p");p.textContent=it.desc;const controls=document.createElement("div");controls.className="book-controls";const sel=document.createElement("select");["想读 / 想看","正在读 / 正在看","已完成"].forEach((s,j)=>{const o=document.createElement("option");o.value=String(j);o.textContent=s;sel.appendChild(o)});sel.value=state.statuses[i]===undefined?"0":String(state.statuses[i]);sel.addEventListener("change",()=>{state.statuses[i]=Number(sel.value);save();toast("阅读状态已保存")});const stars=document.createElement("div");stars.className="stars";for(let n=1;n<=5;n++){const b=document.createElement("button");b.className="star"+(n<=(state.ratings[i]||0)?" on":"");b.textContent="★";b.setAttribute("aria-label",n+" 星");b.addEventListener("click",()=>{state.ratings[i]=n;save();renderLibrary()});stars.appendChild(b)}controls.append(sel,stars);card.append(type,h,c,p,controls);root.appendChild(card)})}
+renderLibrary();
+$("#noteTitle").value=state.noteTitle||"";$("#noteText").value=state.noteText||"";let noteTimer;function saveNote(){state.noteTitle=$("#noteTitle").value;state.noteText=$("#noteText").value;save();$("#noteStatus").textContent="已自动保存 · "+new Date().toLocaleTimeString()}["noteTitle","noteText"].forEach(id=>$("#"+id).addEventListener("input",()=>{clearTimeout(noteTimer);$("#noteStatus").textContent="正在保存…";noteTimer=setTimeout(saveNote,350)}));$("#clearNote").addEventListener("click",()=>{if(confirm("确定清空当前笔记吗？")){$("#noteTitle").value="";$("#noteText").value="";saveNote();toast("笔记已清空")}});
+$("#exportBtn").addEventListener("click",()=>{saveNote();const blob=new Blob([JSON.stringify({app:"Feminism, Explained",version:1,exportedAt:new Date().toISOString(),data:state},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="feminism-explained-backup.json";a.click();URL.revokeObjectURL(a.href);toast("备份文件已生成")});
+$("#importBtn").addEventListener("click",()=>$("#importFile").click());$("#importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());const d=obj.data||obj;if(!d||typeof d!=="object")throw Error("invalid");state=Object.assign({quizAnswers:{},tendAnswers:{},ratings:{},statuses:{},noteTitle:"",noteText:""},d);save();$("#noteTitle").value=state.noteTitle||"";$("#noteText").value=state.noteText||"";renderQ();renderTend();renderLibrary();toast("备份导入成功")}catch(err){toast("无法读取此备份文件")}e.target.value=""});
+document.querySelectorAll(".faq-q").forEach(b=>b.addEventListener("click",()=>{const f=b.closest(".faq");f.classList.toggle("open");b.querySelector("span:last-child").textContent=f.classList.contains("open")?"−":"＋"}));
+save();
+})();
+</script>
+</body>
+</html>
