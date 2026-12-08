@@ -135,7 +135,12 @@ body.guided .ticker,body.guided footer,body.guided main>section:not(.screen):not
 <div class="faq"><button class="faq-q"><span>妇女节、女性专属车厢或女性奖学金，是不是反向歧视？</span><span>＋</span></button><div class="faq-a">形式平等强调规则相同，实质平等则会考虑现实障碍是否让某些群体无法平等参与。专项措施可能是纠正长期排斥的工具，也可能在设计不当时产生新的问题。评估时应问：措施针对什么具体障碍？证据是什么？范围和期限是否合理？有没有更有效且副作用更小的替代方案？不同女性主义理论对此也可能持不同立场。</div></div>
 <div class="faq"><button class="faq-q"><span>女性主义是否意味着所有女性都必须选择事业，而不能做家庭主妇？</span><span>＋</span></button><div class="faq-a">不应把某一种生活方式设为女性解放的唯一模板。关键在于选择是否真实、自主，是否有经济保障、社会尊重和退出选择的可能。与此同时，也可以讨论无偿照护劳动为何常被低估、家庭内部劳动如何分配，以及社会是否提供可负担的托育和公共支持。</div></div>
 <div class="faq"><button class="faq-q"><span>如果男女已经在法律上平等，为什么还需要女性主义？</span><span>＋</span></button><div class="faq-a">法律平等是重要基础，但不自动消除执行差距、职场歧视、暴力风险、照护负担和文化规范。另一方面，具体问题需要证据支持，不能假设每个领域都存在同一种差距。女性主义可以作为持续检视制度与经验的分析工具，也应接受事实检验和内部批评。</div></div>
-</div>
+ 
+<div class="faq"><button class="faq-q"><span>“女性主义是不是要求女性高于男性？”</span><span>＋</span></button><div class="faq-a">女性主义的核心目标通常是反对性别歧视、剥削与压迫，而不是建立女性支配男性的新等级。不同流派对权力结构和改革路径有分歧，但不能把追求平等直接等同于性别反转。</div></div>
+<div class="faq"><button class="faq-q"><span>“为什么没有男性节？这是不是不公平？”</span><span>＋</span></button><div class="faq-a">纪念日的设立有各自的历史背景和公共目标。讨论某个纪念日是否合理，可以看它回应了什么历史处境、是否排斥其他群体，以及社会是否也有关注男性健康、父职和心理压力的公共活动。设立女性纪念日并不意味着男性议题不重要。</div></div>
+<div class="faq"><button class="faq-q"><span>“女性专属空间是不是歧视男性？”</span><span>＋</span></button><div class="faq-a">需要看具体场景、目的和证据。例如安全服务、庇护空间、交通设施的设计理由不同，不能一概而论。评估时要考虑实际安全需求、可及性、比例原则，以及是否存在更包容有效的方案。</div></div>
+<div class="faq"><button class="faq-q"><span>“女性主义是不是否认男女之间的生理差异？”</span><span>＋</span></button><div class="faq-a">讨论生理差异与讨论社会不平等并不冲突。关键是具体说明差异与某项政策或能力要求有什么关系，避免把群体平均差异直接套用到每个人身上，也不要让生理事实成为限制个人机会的笼统理由。</div></div>
+<div class="faq"><button class="faq-q"><span>“如果女性也可能歧视女性，为什么问题还叫性别压迫？”</span><span>＋</span></button><div class="faq-a">性别规范可能由不同性别的人共同传播和执行，但这不代表制度与权力分布没有差异。分析时要同时看个人行为、社会规范、资源分配和制度后果，而不是只问行为者属于哪个性别。</div></div></div>
 </section>
 <section class="section" id="library">
 <div class="section-head"><div class="section-no">06 / THE READING ROOM</div><div><div class="kicker">Read · Watch · Reflect</div><h2>把好奇心带出展厅。</h2><p class="section-intro">一份循序渐进的入门书影音清单。你可以标记阅读状态、评分，并在下方留下自己的想法。记录只保存在当前浏览器。</p></div></div>
@@ -213,13 +218,22 @@ function renderTend(){const root=$("#tendQuestions");root.innerHTML="";prompts.f
 function drawRadar(){const g=$("#radarGrid");g.innerHTML="";const cx=160,cy=140,r=94;for(let k=1;k<=4;k++){const rr=r*k/4,pts=[];for(let i=0;i<4;i++){const a=-Math.PI/2+i*Math.PI/2;pts.push((cx+rr*Math.cos(a))+","+(cy+rr*Math.sin(a)))}const poly=document.createElementNS("http://www.w3.org/2000/svg","polygon");poly.setAttribute("points",pts.join(" "));poly.setAttribute("class","grid");g.appendChild(poly)}const counts=[0,0,0,0];Object.entries(state.tendAnswers).forEach(([q,a])=>{if(prompts[Number(q)]?.opts[a])counts[prompts[Number(q)].opts[a][1]]++});const complete=Object.keys(state.tendAnswers).length===prompts.length;$("#radarShape").setAttribute("points",counts.map((v,i)=>{const a=-Math.PI/2+i*Math.PI/2,rr=complete?Math.max(12,v/prompts.length*r):0;return (cx+rr*Math.cos(a))+","+(cy+rr*Math.sin(a))}).join(" "));if(!complete){$("#resultTitle").textContent="结果将在最后揭晓";$("#resultText").textContent="已完成 "+Object.keys(state.tendAnswers).length+" / "+prompts.length+" 个场景。完成所有题目后才显示倾向分析。";$("#resultDetails").textContent="每个选项都对应真实的分析视角，没有标准答案。";return}const names=["自由主义女性主义","激进女性主义","马克思主义 / 社会主义女性主义","交叉性分析"];const desc=["关注法律权利、公民身份、教育和就业机会，倾向通过制度改革消除不平等待遇。","分析父权制、性别规范与权力关系，关注身体自主、性别暴力、家庭和亲密关系。","关注资本主义、阶级关系、劳动分工和无偿照护劳动，研究经济制度如何与性别压迫交织。","一种分析框架，研究性别如何与种族、阶级、残障、移民身份等共同作用。"];const max=Math.max(...counts),w=counts.map((v,i)=>v===max?i:-1).filter(i=>i>=0);$("#resultTitle").textContent=w.length===1?"你目前更常使用："+names[w[0]]:"你的关注点呈现多种路径";$("#resultText").textContent="这是根据本次选择生成的倾向提示，不是身份判定，也不代表你只能认同某一种理论。";$("#resultDetails").innerHTML=names.map((n,i)=>"<p><strong>"+n+" · "+counts[i]+"/"+prompts.length+"</strong><br>"+desc[i]+"</p>").join("")}
 $("#resetTend").addEventListener("click",()=>{state.tendAnswers={};save();renderTend()});renderTend();
 const items=[
-{title:"女性主义适合所有人",creator:"bell hooks · 2000",type:"入门读物",desc:"以清晰易懂的方式介绍女性主义的基本目标、教育、劳动与社会变革。"},
-{title:"看不见的女性",creator:"Caroline Criado Perez · 2019",type:"日常现象",desc:"从数据缺口出发，讨论设计、医疗、交通与公共政策如何忽视女性经验。"},
-{title:"第二性（精选导读）",creator:"Simone de Beauvoir · 1949",type:"理论经典",desc:"理解现代女性主义思想的重要文本。建议结合导读与历史语境阅读。"},
-{title:"82年生的金智英",creator:"赵南柱 · 2016",type:"小说",desc:"通过一个普通女性的人生经历，呈现日常性别规范与结构性压力。"},
-{title:"Hidden Figures",creator:"电影 · 2016",type:"电影",desc:"讲述非裔美国女性数学家在 NASA 工作的故事，涉及种族、性别与职业机会。"},
-{title:"Suffragette",creator:"电影 · 2015",type:"历史电影",desc:"以英国妇女参政运动为背景。可结合史料，辨析电影叙事与历史事实。"}
-];
+{title:"女性主义适合所有人",creator:"bell hooks · 2000",type:"入门读物",desc:"以清晰语言介绍女性主义目标、教育、劳动与社会变革。"},
+{title:"看不见的女性",creator:"Caroline Criado Perez · 2019",type:"数据与日常",desc:"从数据缺口出发，讨论设计、医疗、交通与公共政策如何忽视女性经验。"},
+{title:"第二性（精选导读）",creator:"Simone de Beauvoir · 1949",type:"理论经典",desc:"理解现代女性主义思想的重要文本，建议结合导读与历史语境阅读。"},
+{title:"82年生的金智英",creator:"赵南柱 · 2016",type:"小说与日常",desc:"通过普通女性的人生经历呈现日常性别规范与结构性压力。"},
+{title:"Hidden Figures",creator:"电影 · 2016",type:"电影与历史",desc:"非裔美国女性数学家在 NASA 的故事，涉及种族、性别与职业机会。"},
+{title:"Suffragette",creator:"电影 · 2015",type:"历史电影",desc:"以英国妇女参政运动为背景，适合结合史料辨析电影叙事。"},
+{title:"A Room of One's Own",creator:"Virginia Woolf · 1929",type:"文学与思想",desc:"讨论女性写作、经济独立与创作空间的经典随笔。"},
+{title:"The Feminine Mystique",creator:"Betty Friedan · 1963",type:"社会批评",desc:"分析美国战后郊区中产家庭女性的角色困境；阅读时需注意其阶级与种族局限。"},
+{title:"Women, Race & Class",creator:"Angela Davis · 1981",type:"历史与交叉性",desc:"从美国历史讨论种族、阶级与性别运动之间的关系。"},
+{title:"Hood Feminism",creator:"Mikki Kendall · 2020",type:"当代批评",desc:"指出主流女性主义常忽视贫困、食物安全、教育和社区安全等基本议题。"},
+{title:"The Handmaid's Tale",creator:"Margaret Atwood · 1985",type:"反乌托邦小说",desc:"以虚构政体探讨生育控制、宗教权力与女性身体自主。"},
+{title:"Portrait of a Lady on Fire",creator:"电影 · 2019",type:"电影与女性视角",desc:"以女性凝视、创作、记忆和亲密关系展开叙事。"},
+{title:"On the Basis of Sex",creator:"电影 · 2018",type:"法律与历史",desc:"以美国法律改革者的早期经历为线索，呈现性别平等诉讼。"},
+{title:"The Janes",creator:"纪录片 · 2022",type:"纪录片",desc:"记录美国女性生育自主相关的地下互助网络与历史背景。"},
+{title:"Disclosure",creator:"纪录片 · 2020",type:"纪录片与媒体",desc:"讨论影视媒体如何塑造跨性别者的公众形象与社会认知。"} 
+
 function renderLibrary(){const root=$("#libraryGrid");root.innerHTML="";items.forEach((it,i)=>{const card=document.createElement("article");card.className="book";const type=document.createElement("div");type.className="book-type";type.textContent=it.type;const h=document.createElement("h3");h.textContent=it.title;const c=document.createElement("div");c.className="creator";c.textContent=it.creator;const p=document.createElement("p");p.textContent=it.desc;const controls=document.createElement("div");controls.className="book-controls";const sel=document.createElement("select");["想读 / 想看","正在读 / 正在看","已完成"].forEach((s,j)=>{const o=document.createElement("option");o.value=String(j);o.textContent=s;sel.appendChild(o)});sel.value=state.statuses[i]===undefined?"0":String(state.statuses[i]);sel.addEventListener("change",()=>{state.statuses[i]=Number(sel.value);save();toast("阅读状态已保存")});const stars=document.createElement("div");stars.className="stars";for(let n=1;n<=5;n++){const b=document.createElement("button");b.className="star"+(n<=(state.ratings[i]||0)?" on":"");b.textContent="★";b.setAttribute("aria-label",n+" 星");b.addEventListener("click",()=>{state.ratings[i]=n;save();renderLibrary()});stars.appendChild(b)}controls.append(sel,stars);card.append(type,h,c,p,controls);root.appendChild(card)})}
 renderLibrary();
 $("#noteTitle").value=state.noteTitle||"";$("#noteText").value=state.noteText||"";let noteTimer;function saveNote(){state.noteTitle=$("#noteTitle").value;state.noteText=$("#noteText").value;save();$("#noteStatus").textContent="已自动保存 · "+new Date().toLocaleTimeString()}["noteTitle","noteText"].forEach(id=>$("#"+id).addEventListener("input",()=>{clearTimeout(noteTimer);$("#noteStatus").textContent="正在保存…";noteTimer=setTimeout(saveNote,350)}));$("#clearNote").addEventListener("click",()=>{if(confirm("确定清空当前笔记吗？")){$("#noteTitle").value="";$("#noteText").value="";saveNote();toast("笔记已清空")}});
