@@ -62,7 +62,7 @@ body{padding-bottom:94px}
 body.guided .ticker,body.guided footer,body.guided main>section:not(.screen):not(#journeyEnd){display:none!important}
 @media(max-width:560px){#journeyProgress{top:58px}.screen.section{min-height:calc(100vh - 150px);padding-top:38px;padding-bottom:45px}#journeyControls{padding:10px 14px}#journeyControls .journey-meta{min-width:88px;font-size:9px}#journeyControls .journey-name{font-size:13px}#journeyControls .btn{padding:9px 11px}#journeyEnd{padding:10vh 22px}}
 
- .definition-focus{background:var(--ink);color:var(--white);padding:clamp(26px,5vw,58px);margin:0 0 20px}.definition-label{font-size:10px;letter-spacing:.2em;color:#d7aa91}.definition-focus h3{font:clamp(27px,4vw,48px)/1.4 var(--serif);font-weight:400;max-width:1000px;margin:18px 0}.definition-focus p{font:italic clamp(16px,2vw,21px) var(--serif);color:#e6d8c9;margin:10px 0}.definition-focus small{font-size:12px;color:#c8c0b4}.time-card details{margin-top:12px;border-top:1px solid var(--line);padding-top:9px}.time-card summary{font-size:11px;color:var(--red);cursor:pointer}.time-card details p{font-size:12px;line-height:1.8;color:#55594f}\n</style>
+ .hub-index{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.hub-index a,.resource-links a{padding:16px;border:1px solid var(--line);background:var(--white);text-decoration:none;font-size:12px}.hub-index strong{display:block;font:20px var(--serif)}.hub-index span{color:var(--muted)}.resource-links{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.library-category{font:24px var(--serif);margin:30px 0 12px}@media(max-width:560px){.hub-index,.resource-links{grid-template-columns:1fr}}.definition-focus{background:var(--ink);color:var(--white);padding:clamp(26px,5vw,58px);margin:0 0 20px}.definition-label{font-size:10px;letter-spacing:.2em;color:#d7aa91}.definition-focus h3{font:clamp(27px,4vw,48px)/1.4 var(--serif);font-weight:400;max-width:1000px;margin:18px 0}.definition-focus p{font:italic clamp(16px,2vw,21px) var(--serif);color:#e6d8c9;margin:10px 0}.definition-focus small{font-size:12px;color:#c8c0b4}.time-card details{margin-top:12px;border-top:1px solid var(--line);padding-top:9px}.time-card summary{font-size:11px;color:var(--red);cursor:pointer}.time-card details p{font-size:12px;line-height:1.8;color:#55594f}\n</style>
 </head>
 <body>
 <header class="topbar">
@@ -145,7 +145,32 @@ body.guided .ticker,body.guided footer,body.guided main>section:not(.screen):not
 <section class="section" style="padding-top:45px;padding-bottom:45px">
 <div class="kicker">A NOTE ON THIS PROJECT</div><p style="font:20px/1.6 var(--serif);max-width:850px;margin:15px 0">女性主义不是一个用来结束讨论的标签，而是一套值得被理解、研究、讨论，也值得被批判的思想与实践。</p><div class="sources">本网站为教育性入门材料，不构成完整学术综述。概念解释经过简化；历史事件和政策应结合原始法律、学术研究及当地语境进一步核实。书籍与影视作品的版权归原权利人所有。</div>
 </section>
-</main>
+<section class="section" id="reflection">
+<div class="section-head"><div class="section-no">07 / REFLECTION</div><div><div class="kicker">AFTER THE EXHIBITION</div><h2>现在，你如何理解女性主义？</h2><p class="section-intro">这不是考试，也没有标准答案。请按你此刻真实的想法选择。</p></div></div>
+<div class="test-item"><h4>1. 你现在会如何解释女性主义？</h4><div class="choice-row" data-final="definition"><button class="choice">争取女性平等权利与机会</button><button class="choice">分析并改变性别歧视、剥削和压迫结构</button><button class="choice">主要是女性反对男性</button><button class="choice">我还不确定</button></div></div>
+<div class="test-item"><h4>2. 女性主义是否应该关注阶级、种族、残障等差异？</h4><div class="choice-row" data-final="intersection"><button class="choice">应该，这些因素会共同影响处境</button><button class="choice">可以关注，但性别应是唯一重点</button><button class="choice">不确定</button></div></div>
+<div class="test-item"><h4>3. 你认为自己是女性主义者吗？</h4><div class="choice-row" data-final="identity"><button class="choice">是</button><button class="choice">倾向认同，但还在学习</button><button class="choice">还不能确定</button><button class="choice">不是</button><button class="choice">我不想用标签定义自己</button></div></div>
+<div class="test-item"><h4>4. 女性主义内部存在不同甚至冲突的观点，你怎么看？</h4><div class="choice-row" data-final="pluralism"><button class="choice">这是思想发展和批判的一部分</button><button class="choice">会让我觉得它缺乏统一性</button><button class="choice">我还需要更多例子</button></div></div>
+<p class="sources" id="reflectionSummary">完成选择后，这里会生成一段仅供你自己参考的总结。</p>
+</section>
+<section class="section" id="nextstep">
+<div class="section-head"><div class="section-no">08 / NEXT STEP</div><div><div class="kicker">KEEP EXPLORING?</div><h2>你想继续了解和学习女性主义吗？</h2><p class="section-intro">无论是否认同这个标签，都可以继续学习、质疑和比较不同理论。</p></div></div>
+<div class="panel"><h3 style="font:28px var(--serif);font-weight:400">是否开启持续学习页面？</h3><p class="section-intro">这里会整理本站所有内容，并补充理论、历史、研究资料与延伸阅读。</p><div class="hero-actions"><button class="btn" id="openHub">是，我想继续学习 →</button><button class="btn secondary" id="finishHere">暂时到这里</button></div></div>
+</section>
+<section class="section" id="learningHub">
+<div class="section-head"><div class="section-no">REFERENCE / HUB</div><div><div class="kicker">YOUR LEARNING LIBRARY</div><h2>女性主义学习索引</h2><p class="section-intro">把前面的探索变成可反复查阅的入口。这里不是终点，而是下一轮阅读和思考的起点。</p></div></div>
+<div class="hub-index"><a href="#ideas"><strong>核心定义与概念</strong><span>概念、术语与基本命题</span></a><a href="#schools"><strong>理论流派</strong><span>不同问题意识与分析方法</span></a><a href="#history"><strong>历史时间轴</strong><span>关键运动、法律与思想节点</span></a><a href="#questions"><strong>争议与回应</strong><span>常见质疑、事实与讨论框架</span></a><a href="#library"><strong>书籍与影视</strong><span>按主题分类的入门材料</span></a><a href="#notebook"><strong>个人笔记</strong><span>记录问题、阅读与观点变化</span></a></div>
+<h3 class="library-category">进一步学习：概念与研究资源</h3>
+<div class="resource-links">
+<a href="https://plato.stanford.edu/entries/feminism/" target="_blank" rel="noopener"><strong>Stanford Encyclopedia of Philosophy · Feminist Philosophy</strong><br>学术型概览，适合深入理解理论分支。</a>
+<a href="https://www.britannica.com/topic/feminism" target="_blank" rel="noopener"><strong>Encyclopaedia Britannica · Feminism</strong><br>女性主义历史与主要发展脉络。</a>
+<a href="https://www.unwomen.org/en" target="_blank" rel="noopener"><strong>UN Women</strong><br>政策、统计与全球性别平等议题。</a>
+<a href="https://www.oecd.org/en/topics/sub-issues/social-institutions-and-gender-index.html" target="_blank" rel="noopener"><strong>OECD Social Institutions and Gender Index</strong><br>比较法律、社会规范与制度障碍。</a>
+<a href="https://nzhistory.govt.nz/politics/womens-suffrage" target="_blank" rel="noopener"><strong>New Zealand History · Women's Suffrage</strong><br>新西兰女性投票权运动的历史资料。</a>
+<a href="https://www.un.org/womenwatch/" target="_blank" rel="noopener"><strong>UN WomenWatch Archive</strong><br>联合国性别平等相关历史文件。</a>
+</div>
+<div class="history-note">学习建议：先记录直觉判断，再阅读不同立场的论证；区分事实、价值判断和政策建议；阅读统计数字时检查国家、年代、样本与定义。</div>
+</section></main>
 <footer class="footer"><div><h2>Feminism, Explained.</h2><p>理解结构，也理解彼此。</p></div><div class="footer-right">An independent, offline-first learning project.<br>你的测试结果、评分与笔记只保存在本地浏览器。<br>© 2026 · Open inquiry, critical thinking.</div></footer>
 <section id="journeyEnd"><div><div class="eyebrow">END OF THIS EXHIBITION · BEGIN AGAIN</div><h2>理解，是持续发生的过程。</h2><p>你已经完成这次探索。女性主义并没有唯一的标准答案；带着问题继续阅读、观察和讨论，就是下一步。</p><button class="btn" id="restartJourney">重新开始探索 ↺</button></div></section><div id="journeyControls"><div class="journey-meta"><span id="journeyCount">01 / 07</span><span class="journey-name" id="journeyName">序章 · 开始探索</span></div><div class="journey-actions"><button class="btn secondary small" id="journeyPrev">← 返回</button><button class="btn small" id="journeyNext">开始探索 →</button></div></div><div class="toast" id="toast"></div>
 <script>
@@ -214,7 +239,10 @@ const pages=[
 {el:document.querySelector("#schools"),name:"03 · 流派图谱"},
 {el:document.querySelector("#history"),name:"04 · 权利博物馆"},
 {el:document.querySelector("#questions"),name:"05 · 争议问答"},
-{el:document.querySelector("#library"),name:"06 · 个人阅读室"}
+{el:document.querySelector("#library"),name:"06 · 个人阅读室"},
+{el:document.querySelector("#reflection"),name:"07 · 最后的思考"},
+{el:document.querySelector("#nextstep"),name:"08 · 继续学习"},
+{el:document.querySelector("#learningHub"),name:"学习索引 · 随时查阅"}
 ].filter(x=>x.el);
 const end=document.querySelector("#journeyEnd"),bar=document.querySelector("#journeyBar"),count=document.querySelector("#journeyCount"),name=document.querySelector("#journeyName"),prev=document.querySelector("#journeyPrev"),next=document.querySelector("#journeyNext");
 let current=0;
@@ -225,7 +253,7 @@ current=Math.max(0,Math.min(pages.length,i));
 pages.forEach((p,n)=>p.el.classList.toggle("active",n===current));
 end.classList.toggle("active",current===pages.length);
 const finished=current===pages.length;
-count.textContent=finished?"07 / 07":String(current+1).padStart(2,"0")+" / 07";
+count.textContent=finished?"10 / 10":String(current+1).padStart(2,"0")+" / 10";
 name.textContent=finished?"探索完成":pages[current].name;
 bar.style.width=(finished?100:(current+1)/pages.length*100)+"%";
 prev.disabled=current===0;
