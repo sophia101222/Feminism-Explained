@@ -35,6 +35,33 @@
 .toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:white;padding:11px 16px;font-size:12px;opacity:0;transform:translateY(8px);transition:.25s;z-index:50;pointer-events:none}.toast.show{opacity:1;transform:none}
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:65px}.hero-art{height:220px}.orbit{width:210px}.hero-note{display:none}.section-head{grid-template-columns:1fr;gap:8px}.quiz-layout,.test-wrap{grid-template-columns:1fr}.result-box{position:static}.concept-grid{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(2,1fr)}.timeline:before{display:none}.time-card{padding:18px 12px 12px 25px;border-left:1px solid var(--line)}.time-card:before{top:23px;left:-7px}.library-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.topbar{height:58px}.nav{display:none;position:absolute;top:58px;left:0;right:0;background:var(--paper);padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav.open{display:flex}.menu-btn{display:block}.hero{min-height:auto;padding:60px 22px 55px}.hero h1{font-size:54px}.hero-art{height:185px}.orbit{width:175px}.orbit-center{font-size:55px}.ticker{font-size:9px}.section{padding:60px 22px}.concept-grid,.school-grid,.library-grid{grid-template-columns:1fr}.quote-block{grid-template-columns:1fr}.timeline{grid-template-columns:1fr}.notebook{grid-template-columns:1fr}.quiz-aside{min-height:220px}}
+
+/* Guided, one-screen-at-a-time experience */
+body{padding-bottom:94px}
+.topbar{z-index:30}
+.nav a:not(.nav-cta){display:none}
+.nav .nav-cta{font-size:11px}
+#journeyProgress{height:3px;background:var(--line);position:sticky;top:66px;z-index:25}
+#journeyProgress span{display:block;height:100%;width:14.285%;background:var(--red);transition:width .35s}
+.screen{display:none!important;animation:screenIn .35s ease}
+.screen.active{display:block!important}
+.hero.screen.active{display:grid!important}
+.section.screen.active{display:block!important}
+@keyframes screenIn{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
+#journeyControls{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#f4f0e8f2;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:13px clamp(18px,6vw,86px);display:flex;align-items:center;justify-content:space-between;gap:14px}
+#journeyControls .journey-meta{font-size:10px;letter-spacing:.13em;color:var(--muted);min-width:110px}
+#journeyControls .journey-actions{display:flex;gap:9px}
+#journeyControls button:disabled{opacity:.35;cursor:not-allowed}
+#journeyControls .journey-name{display:block;color:var(--ink);font:15px var(--serif);letter-spacing:0;margin-top:2px}
+.screen.section{min-height:calc(100vh - 163px);padding-top:55px;padding-bottom:60px}
+.hero.screen{min-height:calc(100vh - 163px)}
+#journeyEnd{display:none;min-height:calc(100vh - 163px);padding:14vh 10vw 12vh;align-items:center;justify-content:center;text-align:center}
+#journeyEnd.active{display:flex}
+#journeyEnd h2{font:clamp(40px,7vw,76px)/1.12 var(--serif);font-weight:400;margin:20px auto}
+#journeyEnd p{max-width:570px;margin:0 auto 28px;color:var(--muted);font-size:14px}
+body.guided .ticker,body.guided footer,body.guided main>section:not(.screen):not(#journeyEnd){display:none!important}
+@media(max-width:560px){#journeyProgress{top:58px}.screen.section{min-height:calc(100vh - 150px);padding-top:38px;padding-bottom:45px}#journeyControls{padding:10px 14px}#journeyControls .journey-meta{min-width:88px;font-size:9px}#journeyControls .journey-name{font-size:13px}#journeyControls .btn{padding:9px 11px}#journeyEnd{padding:10vh 22px}}
+
 </style>
 </head>
 <body>
@@ -42,7 +69,7 @@
 <a class="brand" href="#top"><span class="brandmark">F</span><span class="brandname">FEMINISM, EXPLAINED<small>AN OPEN KNOWLEDGE EXHIBITION</small></span></a>
 <button class="menu-btn" id="menuBtn" aria-label="打开导航">☰</button>
 <nav class="nav" id="nav"><a href="#start">破冰测试</a><a href="#ideas">核心概念</a><a href="#schools">流派图谱</a><a href="#history">权利博物馆</a><a href="#questions">争议问答</a><a href="#library">继续阅读</a><a class="nav-cta" href="#notebook">我的笔记 ↗</a></nav>
-</header>
+</header><div id="journeyProgress" aria-label="学习进度"><span id="journeyBar"></span></div>
 <main id="top">
 <section class="hero">
 <div><div class="eyebrow">A field guide to a living idea · No. 001</div><h1>女性主义，<br><em>重新理解。</em></h1><p class="hero-copy">它不只是一个标签，也不是一套标准答案。它是一场持续的思想与社会运动，试图理解性别如何塑造我们的生活，以及我们如何改变不平等的结构。</p><div class="hero-actions"><a class="btn" href="#start">从这里开始 →</a><a class="btn secondary" href="#ideas">先理解基本概念</a></div></div>
@@ -117,7 +144,7 @@
 </section>
 </main>
 <footer class="footer"><div><h2>Feminism, Explained.</h2><p>理解结构，也理解彼此。</p></div><div class="footer-right">An independent, offline-first learning project.<br>你的测试结果、评分与笔记只保存在本地浏览器。<br>© 2026 · Open inquiry, critical thinking.</div></footer>
-<div class="toast" id="toast"></div>
+<section id="journeyEnd"><div><div class="eyebrow">END OF THIS EXHIBITION · BEGIN AGAIN</div><h2>理解，是持续发生的过程。</h2><p>你已经完成这次探索。女性主义并没有唯一的标准答案；带着问题继续阅读、观察和讨论，就是下一步。</p><button class="btn" id="restartJourney">重新开始探索 ↺</button></div></section><div id="journeyControls"><div class="journey-meta"><span id="journeyCount">01 / 07</span><span class="journey-name" id="journeyName">序章 · 开始探索</span></div><div class="journey-actions"><button class="btn secondary small" id="journeyPrev">← 返回</button><button class="btn small" id="journeyNext">开始探索 →</button></div></div><div class="toast" id="toast"></div>
 <script>
 (function(){
 "use strict";
@@ -171,6 +198,44 @@ $("#exportBtn").addEventListener("click",()=>{saveNote();const blob=new Blob([JS
 $("#importBtn").addEventListener("click",()=>$("#importFile").click());$("#importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());const d=obj.data||obj;if(!d||typeof d!=="object")throw Error("invalid");state=Object.assign({quizAnswers:{},tendAnswers:{},ratings:{},statuses:{},noteTitle:"",noteText:""},d);save();$("#noteTitle").value=state.noteTitle||"";$("#noteText").value=state.noteText||"";renderQ();renderTend();renderLibrary();toast("备份导入成功")}catch(err){toast("无法读取此备份文件")}e.target.value=""});
 document.querySelectorAll(".faq-q").forEach(b=>b.addEventListener("click",()=>{const f=b.closest(".faq");f.classList.toggle("open");b.querySelector("span:last-child").textContent=f.classList.contains("open")?"−":"＋"}));
 save();
+})();
+</script>
+
+<script>
+(function(){
+const pages=[
+{el:document.querySelector(".hero"),name:"序章 · 开始探索"},
+{el:document.querySelector("#start"),name:"01 · 破冰测试"},
+{el:document.querySelector("#ideas"),name:"02 · 核心概念"},
+{el:document.querySelector("#schools"),name:"03 · 流派图谱"},
+{el:document.querySelector("#history"),name:"04 · 权利博物馆"},
+{el:document.querySelector("#questions"),name:"05 · 争议问答"},
+{el:document.querySelector("#library"),name:"06 · 个人阅读室"}
+].filter(x=>x.el);
+const end=document.querySelector("#journeyEnd"),bar=document.querySelector("#journeyBar"),count=document.querySelector("#journeyCount"),name=document.querySelector("#journeyName"),prev=document.querySelector("#journeyPrev"),next=document.querySelector("#journeyNext");
+let current=0;
+pages.forEach((p,i)=>{p.el.classList.add("screen");p.el.classList.toggle("active",i===0)});
+document.body.classList.add("guided");
+function go(i){
+current=Math.max(0,Math.min(pages.length,i));
+pages.forEach((p,n)=>p.el.classList.toggle("active",n===current));
+end.classList.toggle("active",current===pages.length);
+const finished=current===pages.length;
+count.textContent=finished?"07 / 07":String(current+1).padStart(2,"0")+" / 07";
+name.textContent=finished?"探索完成":pages[current].name;
+bar.style.width=(finished?100:(current+1)/pages.length*100)+"%";
+prev.disabled=current===0;
+next.textContent=finished?"完成":"继续 →";
+next.style.display=finished?"none":"inline-block";
+document.querySelector("#journeyControls").style.display=finished?"none":"flex";
+window.scrollTo({top:0,behavior:"smooth"});
+}
+prev.addEventListener("click",()=>go(current-1));
+next.addEventListener("click",()=>go(current+1));
+document.querySelector("#restartJourney").addEventListener("click",()=>{go(0)});
+document.querySelectorAll('a[href="#start"],a[href="#ideas"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(a.getAttribute("href")==="#start"?1:2)}));
+document.querySelectorAll('a[href="#notebook"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(6);setTimeout(()=>document.querySelector("#notebook").scrollIntoView({behavior:"smooth"}),100)}));
+go(0);
 })();
 </script>
 </body>
